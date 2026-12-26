@@ -1,0 +1,93 @@
+{
+  "model_name": "sentence-transformers/all-mpnet-base-v2",
+  "dataset_source": "nkazi/MohlerASAG (raw open_ended parquet: 2273 rows, license: CC-BY-4.0)",
+  "selected_config": {
+    "weight_semantic": 0.9,
+    "weight_keyword": 0.1,
+    "keyword_method": "content_terms",
+    "max_keywords": 12,
+    "note": "Best strictly-hybrid configuration (both weights >= 0.10) selected on val.csv."
+  },
+  "overall_best_val_config": {
+    "keyword_method": "content_terms",
+    "weight_semantic": 1.0,
+    "weight_keyword": 0.0,
+    "max_keywords": 12,
+    "val_metrics": {
+      "pearson_r": 0.4463,
+      "mae": 1.4426,
+      "rmse": 1.7024,
+      "qwk_rounded": 0.2567
+    },
+    "selection_criterion": "Lowest RMSE on held-out validation split (tie-break: highest Pearson r)",
+    "best_hybrid_on_val": {
+      "keyword_method": "content_terms",
+      "weight_semantic": 0.9,
+      "weight_keyword": 0.1,
+      "pearson_r": 0.4795,
+      "mae": 1.5073,
+      "rmse": 1.7486
+    }
+  },
+  "secondary_linear_calibration": {
+    "slope": 2.7281,
+    "intercept": 2.6735
+  },
+  "test_split_size": 328,
+  "metrics_test": [
+    {
+      "model": "TF-IDF Baseline",
+      "primary": true,
+      "pearson_r": 0.3831,
+      "p_value": 6.542e-13,
+      "mae": 3.2819,
+      "rmse": 3.4844,
+      "qwk_rounded": 0.0656
+    },
+    {
+      "model": "Keyword Coverage Only (content_terms)",
+      "primary": true,
+      "pearson_r": 0.465,
+      "p_value": 5.295e-19,
+      "mae": 2.3371,
+      "rmse": 2.6633,
+      "qwk_rounded": 0.1557
+    },
+    {
+      "model": "Frozen SBERT Only",
+      "primary": true,
+      "pearson_r": 0.4096,
+      "p_value": 1.054e-14,
+      "mae": 1.336,
+      "rmse": 1.6343,
+      "qwk_rounded": 0.2608
+    },
+    {
+      "model": "SBERT + Keywords (0.90/0.10)",
+      "primary": true,
+      "pearson_r": 0.4463,
+      "p_value": 1.857e-17,
+      "mae": 1.4068,
+      "rmse": 1.6871,
+      "qwk_rounded": 0.2431
+    },
+    {
+      "model": "Best Val-Grid Config (1.00/0.00, content_terms)",
+      "primary": false,
+      "pearson_r": 0.4096,
+      "p_value": 1.054e-14,
+      "mae": 1.336,
+      "rmse": 1.6343,
+      "qwk_rounded": 0.2608
+    },
+    {
+      "model": "SBERT + Keywords + Linear Calib (secondary)",
+      "primary": false,
+      "pearson_r": 0.446,
+      "p_value": 1.945e-17,
+      "mae": 0.7409,
+      "rmse": 0.985,
+      "qwk_rounded": 0.3342
+    }
+  ]
+}

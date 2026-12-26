@@ -1,0 +1,18 @@
+# Virtual environment (do not push)
+.venv/
+venv/
+
+# Large model weights (>100 MB exceeds GitHub limit; app downloads automatically if missing)
+models/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / IDE / Streamlit local files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.streamlit/

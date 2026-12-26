@@ -1,0 +1,59 @@
+{
+  "source": "nkazi/MohlerASAG (raw open_ended parquet: 2273 rows, license: CC-BY-4.0)",
+  "column_mapping": {
+    "question_id": "id",
+    "question": "question",
+    "reference_answer": "instructor_answer",
+    "student_answer": "student_answer",
+    "score_avg": "score_avg",
+    "score_grader_1": "score_grader_1",
+    "score_grader_2": "score_grader_2"
+  },
+  "raw_columns": [
+    "id",
+    "question",
+    "instructor_answer",
+    "student_answer",
+    "score_grader_1",
+    "score_grader_2",
+    "score_avg",
+    "original_split"
+  ],
+  "cleaning_stats": {
+    "raw_rows": 2273,
+    "dropped_null_or_missing_core": 0,
+    "dropped_empty_student_answers": 0,
+    "duplicates_removed": 88,
+    "clean_rows": 2185,
+    "unique_questions": 79
+  },
+  "score_stats": {
+    "min": 0.0,
+    "max": 5.0,
+    "mean": 4.1676,
+    "std": 1.0873,
+    "median": 4.5
+  },
+  "splits": {
+    "train": {
+      "rows": 1529,
+      "mean_score": 4.1637,
+      "std_score": 1.0797
+    },
+    "val": {
+      "rows": 328,
+      "mean_score": 4.2254,
+      "std_score": 1.1138
+    },
+    "test": {
+      "rows": 328,
+      "mean_score": 4.128,
+      "std_score": 1.0971
+    }
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  }
+}
